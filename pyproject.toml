@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = "==3.13.*"
-dependencies = []
+dependencies = [
+    "langchain-google-genai>=4.4.0",
+    "make>=0.1.6.post2",
+]
 
 # One dependency group per service. The service requirements.txt files are
 # generated from these groups: run `make requirements` after any change.
