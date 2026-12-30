@@ -5,6 +5,7 @@ backgroundColor = "#f3f5f8"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#172338"
 font = "sans serif"
+paddingTop = "0rem"
 
 [server]
 headless = true
@@ -12,4 +13,4 @@ runOnSave = true
 
 [client]
 showSidebarNavigation = false
-
+toolbarMode = "minimal"

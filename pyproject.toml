@@ -36,7 +36,7 @@ assistant = [
 ]
 streamlit = [
     "requests==2.34.2",
-    "streamlit[auth]==1.64.0",
+    "streamlit[auth]==1.69.0",
 ]
 dev = [
     "httpx==0.28.1",

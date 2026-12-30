@@ -1,55 +1,385 @@
-@font-face{font-family:"Creato Display";src:url("data:font/otf;base64,CREATO_FONT_DATA") format("opentype");font-style:normal;font-weight:100 900;font-display:swap}
-:root{--navy:#101b2d;--navy-soft:#1b2b42;--ink:#172338;--muted:#667387;--line:#e3e8ef;--paper:#fff;--canvas:#f3f5f8;--accent:#ed7d31}
-html,body,[data-testid="stAppViewContainer"]{margin:0!important;padding:0!important;background:var(--canvas)!important;color:var(--ink);font-family:"Creato Display","Segoe UI",Arial,sans-serif!important}
-[data-testid="stAppViewContainer"] *:not(svg):not(path){font-family:"Creato Display","Segoe UI",Arial,sans-serif!important}
-header[data-testid="stHeader"],[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"]{display:none!important}
-[data-testid="stAppViewBlockContainer"],section.main>div.block-container{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
-/* Un seul bandeau fixe : marque, onglets et déconnexion restent sur la même ligne. */
-.st-key-topbar{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:10000!important;width:100%!important;height:68px!important;padding:0 28px!important;box-sizing:border-box!important;overflow:visible!important;background:var(--navy)!important;border-bottom:1px solid rgba(255,255,255,.1)!important}
-.st-key-topbar [data-testid="stHorizontalBlock"]{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:100%!important;height:68px!important;min-height:68px!important;gap:18px!important}
-.st-key-topbar [data-testid="column"]{min-width:0!important;padding:0!important}
-.brand{height:68px;display:flex;align-items:center;gap:10px;color:#fff;font-size:1.05rem;font-weight:750;letter-spacing:.12em;white-space:nowrap}
-.brand-mark{display:inline-grid;flex:0 0 34px;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--navy);font-size:1.1rem;letter-spacing:0}
-.brand-divider{height:23px;width:1px;background:rgba(255,255,255,.28);margin:0 3px}
-.brand-caption{color:#d9e0e9;font-size:.67rem;font-weight:600;letter-spacing:.08em}
-/* Ciblage direct des rôles ARIA : fonctionne même si Streamlit change les balises internes. */
-[data-testid="stTabs"]{width:100%!important;margin:0!important}
-[data-testid="stTabs"] [role="tablist"]{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:clamp(10px,2vw,28px)!important;height:68px!important;min-height:68px!important;margin:0!important;padding:0!important;overflow-x:auto!important;border:0!important;background:transparent!important}
-[data-testid="stTabs"] [role="tab"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:68px!important;min-height:68px!important;padding:0 3px!important;color:#e5eaf1!important;background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;font-size:.8rem!important;font-weight:650!important;white-space:nowrap!important;opacity:1!important}
-[data-testid="stTabs"] [role="tab"] *{color:inherit!important;opacity:1!important}
-[data-testid="stTabs"] [role="tab"][aria-selected="true"]{color:#fff!important;border-bottom-color:var(--accent)!important}
-[data-testid="stTabs"] [role="tab"]:hover{color:#fff!important}
-/* Le panneau démarre exactement sous le bandeau, sans marge flottante. */
-[data-testid="stTabs"] [role="tabpanel"]{position:fixed!important;top:68px!important;right:0!important;bottom:0!important;left:0!important;z-index:2!important;box-sizing:border-box!important;overflow-y:auto!important;margin:0!important;padding:34px clamp(22px,4vw,64px) 56px!important;background:var(--canvas)!important}
-[data-testid="stTabs"] [role="tabpanel"]>*{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
-.st-key-logout button{min-height:36px!important;padding:0 10px!important;color:#fff!important;background:transparent!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:5px!important;font-size:.76rem!important;white-space:nowrap!important}
-.st-key-logout button:hover{border-color:var(--accent)!important;color:#ffb17a!important}
-.eyebrow{margin:0 0 8px;color:#b65c24;font-size:.7rem;font-weight:750;letter-spacing:.16em}
-.page-heading{margin:0!important;color:var(--navy);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;line-height:1.12;letter-spacing:-.035em}
-.page-intro{margin:8px 0 26px;color:var(--muted);font-size:.98rem}
-.section-title{margin:0 0 6px;color:var(--navy);font-size:1.35rem;font-weight:800}
-.section-copy{margin:0 0 22px;color:var(--muted);line-height:1.65}
-.info-card{height:100%;padding:22px 24px;background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:0 5px 18px rgba(20,36,58,.035)}
-.info-card h3{margin:0 0 8px;color:var(--navy);font-size:1rem}.info-card p{margin:0;color:var(--muted);line-height:1.6}
-.card-label{margin-bottom:8px;color:#7a8493;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.stButton button[kind="primary"]{color:#fff!important;background:var(--navy)!important;border:1px solid var(--navy)!important;border-radius:5px!important;font-weight:650!important}
-.stButton button[kind="primary"]:hover{background:var(--navy-soft)!important}
-/* Connexion centrée dans toute la fenêtre. */
-.st-key-login-page{position:fixed!important;inset:0!important;z-index:10!important;display:grid!important;place-items:center!important;width:100vw!important;height:100vh!important;min-height:100vh!important;overflow:auto!important;padding:24px!important;box-sizing:border-box!important;background:radial-gradient(ellipse at 82% 18%,rgba(237,125,49,.12),transparent 30%),linear-gradient(135deg,#f7f8fa,#edf1f5)!important}
-.st-key-login-page [data-testid="stVerticalBlock"]{align-items:center}
-.st-key-login-card{width:min(460px,calc(100vw - 48px));padding:44px 42px 38px;box-sizing:border-box;background:#fff;border:1px solid #e6eaf0;border-radius:10px;box-shadow:0 18px 55px rgba(16,27,45,.11)}
-.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:38px;color:var(--navy);font-size:1.05rem;font-weight:800;letter-spacing:.14em}
-.login-brand-mark{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-size:1.2rem}
-.login-kicker{color:#b65c24;font-size:.7rem;font-weight:750;letter-spacing:.16em}
-.login-title{margin:8px 0 10px;color:var(--navy);font-size:1.85rem;font-weight:800;letter-spacing:-.035em}
-.login-copy{margin:0 0 24px;color:var(--muted);line-height:1.6}
-.login-footnote{margin-top:22px;color:#8993a1;font-size:.76rem;text-align:center}
-.st-key-login-card .stButton button{width:100%;min-height:46px}
-@media(max-width:950px){.brand-caption,.brand-divider{display:none!important}.st-key-topbar{padding-left:20px!important;padding-right:20px!important}.st-key-topbar [data-testid="stHorizontalBlock"]{gap:10px!important}}
-@media(max-width:700px){.st-key-topbar,.st-key-topbar [data-testid="stHorizontalBlock"]{height:62px!important;min-height:62px!important}.st-key-topbar{padding:0 10px!important}.st-key-topbar [data-testid="stHorizontalBlock"]{flex-direction:row!important;flex-wrap:nowrap!important;gap:5px!important}.st-key-topbar [data-testid="column"]:nth-child(1){flex:0 0 36px!important;width:36px!important}.st-key-topbar [data-testid="column"]:nth-child(2){flex:1 1 auto!important;width:auto!important}.st-key-topbar [data-testid="column"]:nth-child(3){flex:0 0 78px!important;width:78px!important}.brand{height:62px;gap:0}.brand-name,.brand-divider,.brand-caption{display:none}.brand-mark{flex-basis:32px;width:32px;height:32px}[data-testid="stTabs"] [role="tablist"],[data-testid="stTabs"] [role="tab"]{height:62px!important;min-height:62px!important}[data-testid="stTabs"] [role="tablist"]{gap:5px!important}[data-testid="stTabs"] [role="tab"]{padding:0 2px!important;font-size:.62rem!important;letter-spacing:-.03em}[data-testid="stTabs"] [role="tabpanel"]{top:62px!important;padding:28px 18px 48px!important}.st-key-logout button{min-height:34px!important;padding:0 4px!important;font-size:.61rem!important}.page-heading{font-size:clamp(1.55rem,7vw,2rem)!important;line-height:1.12!important;overflow-wrap:anywhere!important}.st-key-login-card{padding:34px 26px 30px}}
-.brand-logo {
-    display: block;
-    width: auto;
-    height: 38px;
-    object-fit: contain;
+@font-face {
+  font-family: "Creato Display";
+  src: url("data:font/otf;base64,CREATO_FONT_DATA") format("opentype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --navy: #101b2d;
+  --navy-soft: #1b2b42;
+  --ink: #172338;
+  --muted: #667387;
+  --line: #e3e8ef;
+  --paper: #ffffff;
+  --canvas: #f3f5f8;
+  --accent: #ed7d31;
+  --topbar-height: 68px;
+}
+
+html,
+body,
+#root,
+.stApp,
+[data-testid="stAppViewContainer"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  background: var(--canvas) !important;
+  color: var(--ink);
+  font-family: "Creato Display", "Segoe UI", Arial, sans-serif !important;
+}
+
+[data-testid="stAppViewContainer"] *:not(svg):not(path) {
+  font-family: "Creato Display", "Segoe UI", Arial, sans-serif !important;
+}
+
+/* Masque l'en-tête et la barre latérale Streamlit. */
+.stAppHeader,
+header[data-testid="stHeader"],
+[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Retire les marges, le padding et la largeur maximale de Streamlit. */
+section[data-testid="stMain"],
+.stMainBlockContainer,
+[data-testid="stMainBlockContainer"],
+[data-testid="stAppViewBlockContainer"],
+section.main > div.block-container {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: var(--canvas) !important;
+}
+
+/* Bandeau sur toute la largeur, même si son parent est contraint. */
+.st-key-app-header {
+  position: fixed !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 10000 !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-height: var(--topbar-height) !important;
+  margin: 0 !important;
+  padding: 10px clamp(16px, 3vw, 36px) !important;
+  color: #fff !important;
+  background: var(--navy) !important;
+  border: 0 !important;
+}
+
+/* Marque : logo SAFRAN et nom de l'application. */
+.st-key-header-brand {
+  min-width: 0 !important;
+  color: #ffffff !important;
+}
+
+.st-key-header-brand img {
+  display: block !important;
+  width: 170px !important;
+  max-width: clamp(112px, 15vw, 170px) !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+.brand-caption {
+  display: inline-block;
+  color: #d9e0e9;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Navigation. */
+.st-key-section-navigation {
+  min-width: 0 !important;
+}
+
+.st-key-section-navigation [role="radiogroup"] {
+  gap: 8px !important;
+}
+
+.st-key-section-navigation [role="radio"] {
+  color: #e5eaf1 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+
+.st-key-section-navigation [role="radio"][aria-checked="true"] {
+  color: #ffffff !important;
+  box-shadow: inset 0 -3px 0 var(--accent) !important;
+}
+
+.st-key-section-navigation [role="radio"]:hover {
+  color: #ffffff !important;
+}
+
+/* Bouton de déconnexion. */
+.st-key-logout button {
+  min-height: 36px !important;
+  padding: 0 12px !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 5px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+}
+
+.st-key-logout button:hover {
+  color: #ffb17a !important;
+  border-color: var(--accent) !important;
+}
+
+/* Contenu de la page, lui aussi en pleine largeur. */
+.st-key-page-content {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: calc(100vh - var(--topbar-height)) !important;
+  margin: var(--topbar-height) 0 0 !important;
+  padding: 34px clamp(22px, 5vw, 80px) 56px !important;
+}
+.eyebrow {
+  margin: 0 0 8px;
+  color: #b65c24;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.page-heading {
+  margin: 0 !important;
+  color: var(--navy);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.page-intro {
+  margin: 8px 0 26px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.section-title {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.section-copy {
+  margin: 0 0 22px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.info-card {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 22px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 5px 18px rgba(20, 36, 58, 0.035);
+}
+
+.info-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.card-label {
+  margin-bottom: 8px;
+  color: #7a8493;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stButton button[kind="primary"] {
+  color: #ffffff !important;
+  background: var(--navy) !important;
+  border: 1px solid var(--navy) !important;
+  border-radius: 5px !important;
+  font-weight: 650 !important;
+}
+
+.stButton button[kind="primary"]:hover {
+  background: var(--navy-soft) !important;
+}
+
+/* Écran de connexion. */
+.st-key-login-page {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 30 !important;
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  overflow: auto !important;
+  padding: 24px !important;
+  background:
+    radial-gradient(
+      ellipse at 82% 18%,
+      rgba(237, 125, 49, 0.12),
+      transparent 30%
+    ),
+    linear-gradient(135deg, #f7f8fa, #edf1f5) !important;
+}
+
+.st-key-login-page [data-testid="stVerticalBlock"] {
+  align-items: center;
+}
+
+.st-key-login-card {
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 48px));
+  padding: 44px 42px 38px;
+  background: var(--paper);
+  border: 1px solid #e6eaf0;
+  border-radius: 10px;
+  box-shadow: 0 18px 55px rgba(16, 27, 45, 0.11);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 38px;
+  color: var(--navy);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.login-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.login-kicker {
+  color: #b65c24;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.login-title {
+  margin: 8px 0 10px;
+  color: var(--navy);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.login-copy {
+  margin: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.login-footnote {
+  margin-top: 22px;
+  color: #8993a1;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.st-key-login-card .stButton button {
+  width: 100%;
+  min-height: 46px;
+}
+
+/* Écrans intermédiaires : masquer le libellé long. */
+@media (max-width: 950px) {
+  .brand-caption {
+    display: none !important;
+  }
+
+  .st-key-app-header {
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+  }
+}
+
+/* Téléphones. */
+@media (max-width: 700px) {
+  :root {
+    --topbar-height: 62px;
+  }
+
+  .st-key-app-header {
+    padding: 8px 12px !important;
+  }
+
+  .st-key-header-brand img {
+    max-width: 112px !important;
+  }
+
+  .st-key-section-navigation [role="radiogroup"] {
+    gap: 4px !important;
+  }
+
+  .st-key-section-navigation [role="radio"] {
+    padding-right: 7px !important;
+    padding-left: 7px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .st-key-logout button {
+    min-height: 34px !important;
+    padding: 0 8px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .st-key-page-content {
+    min-height: calc(100vh - var(--topbar-height)) !important;
+    padding: 28px 18px 48px !important;
+  }
+
+  .page-heading {
+    font-size: clamp(1.55rem, 7vw, 2rem) !important;
+    line-height: 1.12 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .st-key-login-card {
+    padding: 34px 26px 30px;
+  }
 }
