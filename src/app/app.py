@@ -8,7 +8,8 @@ from pages.login import render_login
 from pages.mes_donnees import render as render_mes_donnees
 from pages.presentation import render as render_presentation
 
-st.set_page_config(page_title="Portail Safran | Espace collaborateur", page_icon="✦", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Portail Safran | Espace collaborateur",
+ layout="wide", initial_sidebar_state="collapsed")
 css_path = Path(__file__).with_name("style.css")
 
 logo_path = Path(__file__).parent / "assets" / "safran-group-com-brandmark.svg"
@@ -23,7 +24,7 @@ if css_path.exists():
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 # Personnalisez ici le nom, l’ordre et le contenu des onglets.
-sections = [("Le groupe", render_health), ("Mes données", render_mes_donnees), ("Présentation", render_presentation)]
+sections = [("Mes données", render_mes_donnees),("Le groupe", render_health), ("Présentation", render_presentation)]
 if not st.session_state.get("connecte", False):
     render_login()
 else:

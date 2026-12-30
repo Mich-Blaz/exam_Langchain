@@ -14,7 +14,7 @@ header[data-testid="stHeader"],[data-testid="stSidebar"],[data-testid="stSidebar
 .brand-caption{color:#d9e0e9;font-size:.67rem;font-weight:600;letter-spacing:.08em}
 /* Ciblage direct des rôles ARIA : fonctionne même si Streamlit change les balises internes. */
 [data-testid="stTabs"]{width:100%!important;margin:0!important}
-[data-testid="stTabs"] [role="tablist"]{display:flex!important;align-items:center!important;gap:clamp(10px,2vw,28px)!important;height:68px!important;min-height:68px!important;overflow-x:auto!important;border:0!important;background:transparent!important}
+[data-testid="stTabs"] [role="tablist"]{display:flex!important;justify-content:flex-start!important;align-items:center!important;gap:clamp(10px,2vw,28px)!important;height:68px!important;min-height:68px!important;margin:0!important;padding:0!important;overflow-x:auto!important;border:0!important;background:transparent!important}
 [data-testid="stTabs"] [role="tab"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:68px!important;min-height:68px!important;padding:0 3px!important;color:#e5eaf1!important;background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;font-size:.8rem!important;font-weight:650!important;white-space:nowrap!important;opacity:1!important}
 [data-testid="stTabs"] [role="tab"] *{color:inherit!important;opacity:1!important}
 [data-testid="stTabs"] [role="tab"][aria-selected="true"]{color:#fff!important;border-bottom-color:var(--accent)!important}
