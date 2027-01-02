@@ -91,10 +91,14 @@ else:
             st.rerun()
 
     # Le contenu reste sous le bandeau, sans panneau fixe ni superposition.
-    with st.container(key="page-content"):
+    with st.container(key="page-content"):          
+
+        session_id = f'<div class="eyebrow">{st.session_state.get("session_id", "")}</div>'
+  
         st.markdown(
-            '<div class="eyebrow">ESPACE COLLABORATEUR</div>'
-            '<h1 class="page-heading">Bienvenue dans votre espace</h1>'
+            '<div class="eyebrow">User Test Coding Agent</div>'
+            f'<h1 class="page-heading">Bienvenue dans votre espace {st.session_state.get("username", "")}</h1>'
+            f'{session_id}'
             '<p class="page-intro">'
             "Retrouvez les informations essentielles du groupe et de votre profil."
             "</p>",

@@ -1,5 +1,10 @@
 import streamlit as st
 from pathlib import Path  
+
+from .utils_login import login
+
+
+
 app_dir = Path(__file__).parent.parent
 logo_path = app_dir / "assets" / "safran-group-com-brandmark.svg"
 
@@ -33,14 +38,21 @@ def render_login():
                         )
             st.markdown(
                 f'{html_logo}'
-                '<div class="login-kicker">PORTAIL COLLABORATEUR</div>'
+                '<div class="login-kicker">PORTAIL Utilisateurs</div>'
                 '<h1 class="login-title">Bienvenue</h1>'
-                '<p class="login-copy">Connectez-vous pour accéder à votre espace et aux informations du groupe.</p>',
+                '<p class="login-copy">Connectez-vous pour accèder au test coding agent</p>',
                 unsafe_allow_html=True,
             )
-            if st.button("Accéder à mon espace", type="primary", key="login"):
-                # Démonstration : branchez ici le service d’authentification.
-                st.session_state["connecte"] = True
-                st.rerun()
+            user_id = st.text_input("Username",required = True,persist_state = "session",key = 'username')
+            pwd = st.text_input("Password",required = True,type = 'password')
+            if st.button("Accéder à mon espace", type="primary", key="login",disabled = not bool(user_id and pwd)):
+                is_auth , comment = login(st.session_state.username,pwd)
+                if is_auth:
+                    st.success(f'{st.session_state.username} is well connected !')
+                    st.session_state['session_id'] = comment.get('session_id')
+                    st.session_state["connecte"] = True
+                    st.rerun()
+                else:
+                    st.error(comment.get('detail'))
             st.markdown('<div class="login-footnote">Espace sécurisé · Portail interne</div>', unsafe_allow_html=True)
 

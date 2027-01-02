@@ -4,8 +4,8 @@ import hashlib
 from datetime import datetime
 
 
-PATH_DB_LOGGER=Path(__file__).parent / "db_users.json"
-PATH_DB_SESSION=Path(__file__).parent / "db_session.json"
+PATH_DB_LOGGER=Path(__file__).parent / "data" / "db_users.json"
+PATH_DB_SESSION=Path(__file__).parent / "data" / "db_session.json"
 
 
 def init_db_session():

@@ -7,6 +7,7 @@ from .utils import (add_user_id,
                     create_session,
                     change_pwd
                     )
+                    
 app = FastAPI(title="Authentification", version="0.0.1")
 
 class UserSignupInput(BaseModel):
@@ -19,8 +20,8 @@ class UserChangePWDInput(BaseModel):
     new_pwd: str
 
 
-@app.post("/health")
-def healthcheck(input: UserSignupInput):
+@app.get("/health")
+def healthcheck():
     return {"status":"ok"}
 
 
@@ -44,9 +45,9 @@ def changepwd(input: UserChangePWDInput):
 def login(input: UserSignupInput):
     user_exists,good_pwd = check_user_in_db(input.user_id , input.pwd)
     if not user_exists:
-        raise HTTPException(status_code = 401, detail = f"User {user_id} exists but wrong passwordd") 
+        raise HTTPException(status_code = 401, detail = f"User {input.user_id} does not exists; use signup before") 
     else:
         if not good_pwd:
-            raise HTTPException(status_code = 401, detail = f"User {user_id} does not exists; use signup before") 
+            raise HTTPException(status_code = 401, detail = f"User {input.user_id} exists but wrong passwordd") 
         else:
             return {"session_id":create_session(input.user_id)}
